@@ -8,27 +8,42 @@ const terminal = createInterface({
   crlfDelay: Infinity,
 });
 
-console.log("Paste your study material below.");
-console.log("When you're done, type END on a new line and press Enter.");
+async function main() {
+  console.log("Paste your study material below.");
+  console.log("When you're done, type END on a new line and press Enter.");
 
-const lines = [];
+  const lines = [];
 
-try {
-  for await (const line of terminal) {
-    if (line.trim().toUpperCase() === "END") {
-      break;
+  try {
+    for await (const line of terminal) {
+      if (line.trim().toUpperCase() === "END") break;
+      lines.push(line);
     }
 
-    lines.push(line);
+    const studyMaterial = lines.join("\n").trim();
+
+    if (!studyMaterial) {
+      console.error(
+        "\nPlease enter some study material before typing END."
+      );
+      return;
+    }
+
+    const studyGuide = await generateStudyGuide(studyMaterial);
+
+    console.log("\n--- Your StudyBuddy Guide ---\n");
+    console.log(studyGuide);
+  } catch (error) {
+    console.error(
+      "\nStudyBuddy couldn't create your guide. Please try again in a moment."
+    );
+
+    if (error?.message) {
+      console.error(`Details: ${error.message}`);
+    }
+  } finally {
+    terminal.close();
   }
-
-  const studyMaterial = lines.join("\n");
-  const studyGuide = await generateStudyGuide(studyMaterial);
-
-  console.log("\n--- Your StudyBuddy Guide ---\n");
-  console.log(studyGuide);
-} catch (error) {
-  console.error(`\nStudyBuddy couldn't create a guide: ${error.message}`);
-} finally {
-  terminal.close();
 }
+
+await main();
