@@ -1,3 +1,34 @@
+# StudyBuddy — Your AI Study Partner
+
+StudyBuddy is a Level D command line application that turns study notes into a summary, practice questions, and an answer key using the Gemini API.
+
+## Setup
+
+1. Install Node.js 22 or newer and open the project folder in a terminal.
+2. Run `npm.cmd ci` on Windows (or `npm ci` on macOS or Linux).
+3. Copy `.env.example` to `.env` if you do not already have one. Set `LLM_API_KEY` to your Gemini API key and `LLM_MODEL` to an available Gemini model, such as `gemini-3.5-flash-lite`.
+4. Keep `.env` private. Git ignores it.
+
+## Run StudyBuddy
+
+```powershell
+node --env-file=.env src/app.mjs
+```
+
+Paste your notes, then type `END` on a new line. The app displays the generated guide in the terminal. Review the questions and answers against your notes.
+
+## How it works
+
+The app checks the input, builds a prompt, sends the notes to Gemini, checks the response structure, and displays the guide. The summary check compares the number of bullets with the number of non-empty input lines. It cannot verify the accuracy of each bullet.
+
+The main files are `src/app.mjs` for the terminal interface, `src/study-guide.mjs` for prompts and validation, and `src/model-client.mjs` for the Gemini connection.
+
+## Tests and reports
+
+Run `npm.cmd test` on Windows or `npm test` on macOS or Linux. The latest recorded run passed 19 tests, including 9 StudyBuddy tests. See [test results](reports/test-results.md), the [final report](reports/final-report.md), and [weekly reports](reports/).
+
+## Course instructions
+
 # AI Agents — Final Project
 
 **CSS 4007 — Artificial Intelligence · Individual project · Your choice of topic**
